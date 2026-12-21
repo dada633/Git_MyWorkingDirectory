@@ -1,0 +1,157 @@
+openapi: 3.0.3
+info:
+  title: Vegetarian Menu Planner API
+  version: 1.0.0
+paths:
+  /api/menu-suggestions:
+    post:
+      summary: Generate three vegetarian menu suggestions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - eaterCount
+              properties:
+                eaterCount:
+                  type: integer
+                  minimum: 1
+                  maximum: 8
+                language:
+                  type: string
+                  enum:
+                    - en
+                    - de
+                  default: en
+      responses:
+        "200":
+          description: Exactly three menu suggestions
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - eaterCount
+                  - menus
+                properties:
+                  eaterCount:
+                    type: integer
+                    minimum: 1
+                    maximum: 8
+                  menus:
+                    type: array
+                    minItems: 3
+                    maxItems: 3
+                    items:
+                      $ref: "#/components/schemas/Menu"
+        "400":
+          description: Invalid eater count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "503":
+          description: Fewer than three valid recipes are available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  schemas:
+    Menu:
+      type: object
+      required:
+        - id
+        - name
+        - preparationTimeMinutes
+        - ingredients
+        - preparationSteps
+        - sources
+        - photo
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        preparationTimeMinutes:
+          type: integer
+          minimum: 1
+          maximum: 30
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ingredient"
+        preparationSteps:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/PreparationStep"
+        sources:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/Source"
+        photo:
+          $ref: "#/components/schemas/MenuPhoto"
+    Ingredient:
+      type: object
+      required:
+        - name
+        - quantity
+        - displayQuantity
+      properties:
+        name:
+          type: string
+        quantity:
+          type: number
+          exclusiveMinimum: 0
+        unit:
+          type: string
+          nullable: true
+        displayQuantity:
+          type: string
+    PreparationStep:
+      type: object
+      required:
+        - position
+        - instruction
+      properties:
+        position:
+          type: integer
+          minimum: 1
+        instruction:
+          type: string
+    Source:
+      type: object
+      required:
+        - name
+        - url
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+          format: uri
+    MenuPhoto:
+      type: object
+      required:
+        - url
+        - altText
+      properties:
+        url:
+          type: string
+          format: uri
+        altText:
+          type: string
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+        message:
+          type: string

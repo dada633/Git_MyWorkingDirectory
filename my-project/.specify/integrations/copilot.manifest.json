@@ -1,0 +1,16 @@
+{
+  "integration": "copilot",
+  "version": "1.5.1.dev0",
+  "installed_at": "2026-12-11T13:46:19.744652+00:00",
+  "files": {
+    ".github/skills/speckit-analyze/SKILL.md": "a775cc86eb4d302874c145bd73d0b9983d36cc05fcfd7718b5ce4838f5116ec3",
+    ".github/skills/speckit-clarify/SKILL.md": "51ba5e957983e99c7e7238c31bd1324fa85e35c99bbc5ab80b0c2802097e0d8a",
+    ".github/skills/speckit-constitution/SKILL.md": "f0ce786f016ae6af4f66c23682ebbf99d76d9e2ec73290ee5250a06b92d6ca4d",
+    ".github/skills/speckit-implement/SKILL.md": "b776d1592ba24c26d6e1b62a80de24555c688be6864db8be1269507cb4f7950b",
+    ".github/skills/speckit-converge/SKILL.md": "6f16b14b848bd94f0bf4895281339c1c46d404c9fd1bdbc055e426e90c6869ff",
+    ".github/skills/speckit-plan/SKILL.md": "9381313272c713501d23ed2698c229085ed36369a0525365a283b4f35898b001",
+    ".github/skills/speckit-checklist/SKILL.md": "fb39aafa0cd07173901d765864d6d401245994f720cca73f2ca9286cd79af6cc",
+    ".github/skills/speckit-specify/SKILL.md": "bdb884b6af2bf1694dddbec009426e0335d2742aa9e7096be4b13ca132cee5df",
+    ".github/skills/speckit-tasks/SKILL.md": "96fdf05e0996f2b4db5ed067adab0a05d4c37b0319e02ab9f9739514b1d3bb1c"
+  }
+}

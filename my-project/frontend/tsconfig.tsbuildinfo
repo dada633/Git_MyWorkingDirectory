@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/types.ts","./src/components/eatercountform.tsx","./src/components/ingredientlist.tsx","./src/components/menuresultlist.tsx","./src/components/preparationsteps.tsx","./src/components/resultstate.tsx","./src/pages/menuplannerpage.tsx","./src/services/menu-api.ts"],"version":"5.9.3"}
